@@ -26,4 +26,11 @@ public class PaymentGatewayController {
   public ResponseEntity<PaymentResponse> getPaymentEventById(@PathVariable UUID id) {
     return new ResponseEntity<>(paymentGatewayService.getPaymentById(id), HttpStatus.OK);
   }
+
+  @PostMapping("/payments")
+  public ResponseEntity<PaymentResponse> processPayment(
+      @Valid @RequestBody PaymentRequest paymentRequest) {
+    return new ResponseEntity<>(paymentGatewayService.processPayment(paymentRequest),
+        HttpStatus.CREATED);
+  }
 }
